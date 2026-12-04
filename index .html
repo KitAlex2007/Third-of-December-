@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3th of December — Winter Gift for Ken</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-evening">
+  <!-- Rotation Warning Banner (Portrait on Mobile) -->
+  <div id="rotate-hint" class="rotate-hint">
+    <div class="rotate-icon">📱↻</div>
+    <p id="rotate-text">Flip your phone over for a better experience</p>
+  </div>
+
+  <!-- Massive Wooden Double Doors Intro Screen -->
+  <div id="doors-overlay" class="doors-overlay" role="button" tabindex="0" aria-label="Open the winter wooden doors">
+    <div class="door-panel door-left">
+      <div class="wood-grain"></div>
+      <div class="door-frame"></div>
+      <div class="iron-hinge top"></div>
+      <div class="iron-hinge bottom"></div>
+      <div class="door-ring left-ring"></div>
+      <div class="door-snow-cap"></div>
+    </div>
+    <div class="door-panel door-right">
+      <div class="wood-grain"></div>
+      <div class="door-frame"></div>
+      <div class="iron-hinge top"></div>
+      <div class="iron-hinge bottom"></div>
+      <div class="door-ring right-ring"></div>
+      <div class="door-snow-cap"></div>
+    </div>
+
+    <!-- Center Wooden Plaque across the doors -->
+    <div id="door-plaque" class="door-plaque">
+      <div class="plaque-chains">
+        <span></span><span></span>
+      </div>
+      <div class="plaque-board">
+        <div class="plaque-icon">📱</div>
+        <h2 id="plaque-main-text">Flip your phone over for a better experience</h2>
+        <p id="plaque-sub-text">Tap either door to enter the winter forest</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Control Bar (Matching Video Layout) -->
+  <header id="top-bar" class="top-bar hidden-bar">
+    <!-- Time of Day Selector -->
+    <div class="control-pill time-controls" role="group" aria-label="Time of Day">
+      <button class="time-btn" data-time="dawn" title="Dawn">🌅</button>
+      <button class="time-btn" data-time="day" title="Morning">☀️</button>
+      <button class="time-btn active" data-time="evening" title="Warm Sunset">🌇</button>
+      <button class="time-btn" data-time="night" title="Starry Night">🌙</button>
+    </div>
+
+    <!-- Gift Box Color Selector -->
+    <div class="control-pill gift-colors" role="group" aria-label="Gift Box Color">
+      <button class="swatch-btn active" data-color="crimson" style="--swatch:#b91c1c; --ribbon:#fbbf24;" title="Crimson & Gold"></button>
+      <button class="swatch-btn" data-color="navy" style="--swatch:#1e3a8a; --ribbon:#e2e8f0;" title="Midnight Blue & Silver"></button>
+      <button class="swatch-btn" data-color="emerald" style="--swatch:#065f46; --ribbon:#fcd34d;" title="Forest Emerald & Gold"></button>
+      <button class="swatch-btn" data-color="plum" style="--swatch:#6b21a8; --ribbon:#f9a8d4;" title="Royal Plum & Rose"></button>
+    </div>
+
+    <!-- Utility Controls: Language, Audio, Contrast, Replay -->
+    <div class="control-pill utility-controls">
+      <button id="lang-toggle" class="util-btn" title="Switch Language (EN / RU)">EN</button>
+      <button id="sound-toggle" class="util-btn" title="Toggle Winter Ambience & Music">🔇</button>
+      <button id="contrast-toggle" class="util-btn" title="Adjust Color Contrast">◐</button>
+      <button id="replay-btn" class="util-btn replay-pill" title="Replay Doors">↺ <span id="replay-label">Replay</span></button>
+    </div>
+  </header>
+
+  <!-- Main Winter Forest Scene -->
+  <main id="winter-scene" class="winter-scene">
+    <!-- Sky & Celestial Body -->
+    <div class="sky-layer">
+      <div class="stars-layer" id="stars-layer"></div>
+      <div class="aurora-layer"></div>
+      <div id="celestial-body" class="celestial-body"></div>
+    </div>
+
+    <!-- Distant Snowy Mountains -->
+    <svg class="mountains-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path class="mountain-back" d="M0,220 L180,110 L360,200 L560,85 L780,195 L980,95 L1210,190 L1440,120 L1440,320 L0,320 Z" />
+      <path class="mountain-snow" d="M180,110 L235,143 L205,150 L180,138 L152,152 L130,141 Z M560,85 L625,123 L590,132 L560,116 L525,134 L498,121 Z M980,95 L1042,130 L1012,138 L980,124 L945,138 L920,125 Z" />
+      <path class="mountain-front" d="M0,250 L240,155 L460,235 L710,145 L940,230 L1180,150 L1440,225 L1440,320 L0,320 Z" />
+    </svg>
+
+    <!-- Background Hill & Jumping Rabbit Silhouette -->
+    <div class="distant-hill">
+      <div class="rabbit-track">
+        <div class="rabbit-silhouette" aria-hidden="true">
+          <svg viewBox="0 0 120 90" class="rabbit-svg">
+            <!-- Black silhouette hopping rabbit -->
+            <path d="M32,68 C22,68 16,60 19,50 C21,43 29,39 39,39 C47,39 55,42 61,46 C64,39 70,35 77,35 C81,35 84,36 87,38 C85,26 87,13 92,10 C95,8 97,12 95,21 C94,27 92,33 91,36 C95,25 100,15 104,14 C107,13 108,18 104,26 C101,32 97,38 94,41 C98,44 100,49 98,53 C96,57 90,58 84,57 C81,62 76,66 70,67 L76,77 C78,79 75,81 72,80 L62,70 C54,71 45,70 38,69 L24,78 C21,80 18,77 20,74 L30,66 Z" />
+            <circle cx="16" cy="54" r="5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Midground Pine Trees -->
+    <div class="midground-trees" id="midground-trees"></div>
+
+    <!-- Top Hanging Wooden Sign between Two Tall Snow-Covered Pine Trees -->
+    <div class="banner-assembly">
+      <!-- Left Anchor Pine Tree -->
+      <div class="anchor-tree tree-left">
+        <svg viewBox="0 0 220 420" class="pine-svg">
+          <rect x="96" y="340" width="28" height="80" fill="#3b2314" />
+          <polygon points="110,18 35,145 185,145" fill="#133829" />
+          <polygon points="110,18 68,88 92,82 110,95 132,80 152,88" fill="#f8fafc" />
+          <polygon points="110,95 22,245 198,245" fill="#164230" />
+          <polygon points="110,95 58,182 86,174 110,188 138,172 162,182" fill="#f1f5f9" />
+          <polygon points="110,185 10,355 210,355" fill="#194b36" />
+          <polygon points="110,185 48,288 82,278 110,294 142,276 172,288" fill="#e2e8f0" />
+        </svg>
+      </div>
+
+      <!-- Hanging Rope & Sign: "3th of December" -->
+      <div class="hanging-sign-wrapper">
+        <svg class="rope-svg" viewBox="0 0 420 70" preserveAspectRatio="none">
+          <path d="M0,18 Q210,55 420,18" stroke="#78350f" stroke-width="4" fill="none" />
+          <line x1="115" y1="34" x2="115" y2="66" stroke="#78350f" stroke-width="3" />
+          <line x1="305" y1="34" x2="305" y2="66" stroke="#78350f" stroke-width="3" />
+        </svg>
+        <div class="wooden-sign">
+          <div class="sign-snow-top"></div>
+          <div class="sign-nails"><span></span><span></span></div>
+          <h1 id="banner-title">3th of December</h1>
+        </div>
+      </div>
+
+      <!-- Right Anchor Pine Tree -->
+      <div class="anchor-tree tree-right">
+        <svg viewBox="0 0 220 420" class="pine-svg">
+          <rect x="96" y="340" width="28" height="80" fill="#3b2314" />
+          <polygon points="110,18 35,145 185,145" fill="#133829" />
+          <polygon points="110,18 68,88 92,82 110,95 132,80 152,88" fill="#f8fafc" />
+          <polygon points="110,95 22,245 198,245" fill="#164230" />
+          <polygon points="110,95 58,182 86,174 110,188 138,172 162,182" fill="#f1f5f9" />
+          <polygon points="110,185 10,355 210,355" fill="#194b36" />
+          <polygon points="110,185 48,288 82,278 110,294 142,276 172,288" fill="#e2e8f0" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Foreground Snow Ground -->
+    <div class="snow-ground-back"></div>
+    <div class="snow-ground-front"></div>
+
+    <!-- Walking Deer -->
+    <div class="deer-walker" aria-hidden="true">
+      <svg viewBox="0 0 180 170" class="deer-svg">
+        <!-- Antlers -->
+        <path d="M126,42 L120,16 M122,28 L112,22 M124,22 L132,14 M136,42 L144,15 M140,28 L150,22 M138,21 L130,12" stroke="#5c3a21" stroke-width="3" stroke-linecap="round" fill="none" />
+        <!-- Back Legs -->
+        <g class="deer-leg leg-back-1">
+          <path d="M52,102 L46,134 L42,162" stroke="#7c4a27" stroke-width="6.5" stroke-linecap="round" fill="none" />
+        </g>
+        <g class="deer-leg leg-back-2">
+          <path d="M62,102 L68,134 L72,162" stroke="#9a5b32" stroke-width="6.5" stroke-linecap="round" fill="none" />
+        </g>
+        <!-- Front Legs -->
+        <g class="deer-leg leg-front-1">
+          <path d="M108,100 L102,134 L98,162" stroke="#7c4a27" stroke-width="6.5" stroke-linecap="round" fill="none" />
+        </g>
+        <g class="deer-leg leg-front-2">
+          <path d="M118,100 L124,134 L128,162" stroke="#9a5b32" stroke-width="6.5" stroke-linecap="round" fill="none" />
+        </g>
+        <!-- Tail -->
+        <path d="M42,78 Q28,72 32,86 Z" fill="#f8fafc" />
+        <!-- Torso & Neck -->
+        <path d="M40,82 Q42,68 62,68 L104,68 L118,44 L134,48 L124,84 Q120,104 98,104 L56,104 Q40,102 40,82 Z" fill="#a46236" />
+        <!-- Cream Belly & Spots -->
+        <path d="M56,101 Q80,105 104,99 Q82,94 56,101 Z" fill="#f3e5d0" />
+        <circle cx="64" cy="78" r="2.2" fill="#f8fafc" opacity="0.8" />
+        <circle cx="76" cy="74" r="2.5" fill="#f8fafc" opacity="0.8" />
+        <circle cx="88" cy="79" r="2.2" fill="#f8fafc" opacity="0.8" />
+        <circle cx="72" cy="85" r="2" fill="#f8fafc" opacity="0.8" />
+        <!-- Head & Ear -->
+        <ellipse cx="134" cy="48" rx="16" ry="10" transform="rotate(-12 134 48)" fill="#a46236" />
+        <ellipse cx="120" cy="40" rx="8" ry="4" transform="rotate(-35 120 40)" fill="#8c5029" />
+        <circle cx="149" cy="46" r="3" fill="#1e1b18" />
+        <circle cx="136" cy="45" r="2.3" fill="#1e1b18" />
+        <!-- Red Winter Scarf -->
+        <path d="M112,62 Q124,68 131,60 L133,67 Q122,74 110,68 Z" fill="#dc2626" />
+        <path d="M113,67 L107,84 L114,85 L118,68 Z" fill="#b91c1c" />
+      </svg>
+    </div>
+
+    <!-- Cozy Snowman with Glowing Lantern -->
+    <div class="snowman-container">
+      <svg viewBox="0 0 220 260" class="snowman-svg">
+        <!-- Shadow -->
+        <ellipse cx="110" cy="244" rx="68" ry="12" fill="rgba(15, 23, 42, 0.25)" />
+        <!-- Bottom Snowball -->
+        <circle cx="110" cy="192" r="52" fill="url(#snowGrad)" />
+        <!-- Middle Snowball -->
+        <circle cx="110" cy="124" r="38" fill="url(#snowGrad)" />
+        <!-- Head Snowball -->
+        <circle cx="110" cy="70" r="27" fill="url(#snowGrad)" />
+        <!-- Coal Buttons -->
+        <circle cx="110" cy="112" r="3.5" fill="#1e293b" />
+        <circle cx="110" cy="128" r="3.5" fill="#1e293b" />
+        <circle cx="110" cy="144" r="3.5" fill="#1e293b" />
+        <!-- Eyes & Smile -->
+        <circle cx="101" cy="64" r="3" fill="#0f172a" />
+        <circle cx="119" cy="64" r="3" fill="#0f172a" />
+        <path d="M101,78 Q110,85 119,78" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <!-- Carrot Nose -->
+        <polygon points="110,69 134,73 110,76" fill="#f97316" />
+        <!-- Cozy Scarf -->
+        <path d="M84,91 Q110,102 136,91 L138,101 Q110,112 82,101 Z" fill="#dc2626" />
+        <path d="M122,98 L128,136 L116,138 L113,100 Z" fill="#b91c1c" />
+        <!-- Top Hat -->
+        <rect x="82" y="42" width="56" height="7" rx="3" fill="#1e293b" />
+        <rect x="91" y="14" width="38" height="30" rx="3" fill="#0f172a" />
+        <rect x="91" y="36" width="38" height="5" fill="#dc2626" />
+        <!-- Left Twig Arm -->
+        <path d="M74,118 L36,96 M48,103 L40,88 M44,100 L30,104" stroke="#5c3a21" stroke-width="4.5" stroke-linecap="round" />
+        <!-- Right Twig Arm holding Warm Lantern -->
+        <path d="M146,118 L182,104" stroke="#5c3a21" stroke-width="4.5" stroke-linecap="round" />
+        <g class="lantern-group">
+          <circle cx="182" cy="132" r="28" fill="rgba(251, 191, 36, 0.35)" class="lantern-glow" />
+          <line x1="182" y1="104" x2="182" y2="115" stroke="#334155" stroke-width="2.5" />
+          <rect x="172" y="115" width="20" height="28" rx="4" fill="#fef08a" stroke="#475569" stroke-width="2.5" />
+          <path d="M169,115 L182,107 L195,115 Z" fill="#334155" />
+          <rect x="170" y="143" width="24" height="4" rx="2" fill="#334155" />
+        </g>
+        <defs>
+          <radialGradient id="snowGrad" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="70%" stop-color="#f1f5f9" />
+            <stop offset="100%" stop-color="#cbd5e1" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Interactive Gift Box -->
+    <div id="gift-wrapper" class="gift-wrapper" role="button" tabindex="0" aria-label="Open your winter gift">
+      <div class="gift-hint" id="gift-hint">Tap the gift ✨</div>
+      <div id="gift-box" class="gift-box color-crimson">
+        <div class="gift-lid">
+          <div class="lid-ribbon"></div>
+          <div class="bow-left"></div>
+          <div class="bow-right"></div>
+          <div class="bow-knot"></div>
+        </div>
+        <div class="gift-base">
+          <div class="base-ribbon-v"></div>
+          <div class="base-ribbon-h"></div>
+        </div>
+      </div>
+
+      <!-- Envelope Emerging from Gift -->
+      <div id="envelope-card" class="envelope-card hidden" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="wax-seal">❤</div>
+          <span class="envelope-label" id="envelope-label">For Ken</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snowfall Canvas -->
+    <canvas id="snow-canvas"></canvas>
+  </main>
+
+  <!-- Letter & Hoodie Modal Overlay -->
+  <div id="story-modal" class="story-modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+
+    <!-- Step 1: Letter View -->
+    <article id="letter-view" class="parchment-card">
+      <div class="parchment-decor top-decor">❄ ✦ ❄</div>
+      <div class="letter-scroll">
+        <p class="letter-greeting" id="letter-greeting">To one of my dearest friends, Ken</p>
+        <p class="letter-body" id="letter-body">
+          I don't know how we became friends, but I love having you around and I hope our friendship lasts a very long time. Thank you for everything. Don't pay attention to what people say, Ken. Your life is important, and you are important, and no matter what difficulties we face, we will overcome them. It's not like You will forget... but use those memories as stepping stones to a better life. I wish you the best life in the world, endless happiness, and beautiful cats like you.
+        </p>
+      </div>
+      <div class="letter-actions">
+        <button id="press-here-btn" class="primary-action-btn">Press here</button>
+        <button id="back-btn" class="secondary-action-btn">Back</button>
+      </div>
+    </article>
+
+    <!-- Step 2: Hoodie Surprise View -->
+    <article id="hoodie-view" class="parchment-card hoodie-card hidden">
+      <div class="hoodie-showcase">
+        <div class="hoodie-glow"></div>
+        <!-- Detailed Cozy Winter Hoodie Illustration -->
+        <svg viewBox="0 0 320 300" class="hoodie-svg" aria-label="Cozy Winter Hoodie">
+          <defs>
+            <linearGradient id="hoodieBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e3a5f" />
+              <stop offset="55%" stop-color="#152842" />
+              <stop offset="100%" stop-color="#0d1b2e" />
+            </linearGradient>
+            <linearGradient id="hoodInnerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#09121f" />
+              <stop offset="100%" stop-color="#172d4a" />
+            </linearGradient>
+          </defs>
+          <!-- Left Sleeve -->
+          <path d="M92,78 C58,92 38,145 32,216 L58,222 C66,172 78,136 96,118 Z" fill="url(#hoodieBodyGrad)" />
+          <rect x="30" y="214" width="29" height="14" rx="5" transform="rotate(12 30 214)" fill="#0f2036" />
+          <!-- Right Sleeve -->
+          <path d="M228,78 C262,92 282,145 288,216 L262,222 C254,172 242,136 224,118 Z" fill="url(#hoodieBodyGrad)" />
+          <rect x="261" y="220" width="29" height="14" rx="5" transform="rotate(-12 261 220)" fill="#0f2036" />
+          <!-- Main Torso -->
+          <path d="M90,74 L230,74 L238,244 C238,252 230,258 220,258 L100,258 C90,258 82,252 82,244 Z" fill="url(#hoodieBodyGrad)" />
+          <!-- Bottom Ribbed Hem -->
+          <rect x="84" y="242" width="152" height="18" rx="6" fill="#0f2036" />
+          <!-- Hood Back & Collar -->
+          <path d="M104,76 C102,32 126,18 160,18 C194,18 218,32 216,76 C198,94 122,94 104,76 Z" fill="#1a3354" />
+          <path d="M118,75 C118,44 136,32 160,32 C184,32 202,44 202,75 C186,88 134,88 118,75 Z" fill="url(#hoodInnerGrad)" />
+          <!-- Drawstrings -->
+          <path d="M144,84 L141,132" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M176,84 L179,132" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="141" cy="134" r="3" fill="#fbbf24" />
+          <circle cx="179" cy="134" r="3" fill="#fbbf24" />
+          <!-- Subtle Cat Ears & Snowflake Emblem on Chest -->
+          <g transform="translate(160, 132)">
+            <path d="M-12,-4 L-15,-15 L-5,-9 Q0,-11 5,-9 L15,-15 L12,-4 C15,2 12,10 0,10 C-12,10 -15,2 -12,-4 Z" fill="#fbbf24" opacity="0.9" />
+            <circle cx="-4" cy="-1" r="1.5" fill="#0f172a" />
+            <circle cx="4" cy="-1" r="1.5" fill="#0f172a" />
+          </g>
+          <!-- Kangaroo Pocket -->
+          <path d="M112,178 L208,178 L220,234 L100,234 Z" fill="#132640" stroke="#0d1b2e" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="hoodie-dedication" id="hoodie-dedication">
+        <p class="dedication-line">To one of my dearest friends, Ken</p>
+        <p class="dedication-line">From ur online friend</p>
+        <p class="dedication-signature">Sama</p>
+        <p class="dedication-kaomoji">Hope u like it (⁠◕⁠ᴗ⁠◕⁠✿⁠)</p>
+      </div>
+
+      <div class="letter-actions">
+        <button id="hoodie-back-btn" class="secondary-action-btn">Back</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
